@@ -9,10 +9,24 @@
     <h1>FACTURA DE VENTA</h1>
 
     <h2>Informacion de cliente</h2>
-    <form method="GET">
-        <label>Numero de documento o RUT:</label>
-        <input type="text" name="identification">
-        <button type="submit">BUSCAR CLIENTE</button>
+    <label>¿Deseas factura con los datos del clientes?</label>
+    <br>
+
+    <button type="button" id="botonCliente">
+        BUSCAR CLIENTE
+    </button>
+    <button type="button" id="botonConsumidor">
+        CONSUMIDOR FINAL
+    </button>
+    <br><br>
+    <div id="seccionCliente">
+
+        <form method="GET">
+            <label>Numero de documento o RUT:</label>
+            <input type="text" name="identification">
+            <button type="submit">BUSCAR CLIENTE</button>
+        </form>
+        <br>
         <label>Nombre del cliente:</label>
         <input type="text" name="name" readonly value="{{ cliente.Name if cliente else ''}}">
         <label>Numero de documento:</label>
@@ -21,12 +35,17 @@
         <input type="text" name="phones_number" readonly value="{{ cliente.phones_number if cliente else ''}}">
         <label>Correo electronico:</label>
         <input type="email" name="Email" readonly value="{{ cliente.Email if cliente else ''}}">
+     </div> 
+     <div id="seleecionConsumidor"style="display: none;">
+        <label">Cliente</label>
+        <input type="text" readonly value="CONSUMIDOR FINAL">
+     </div>
         <p><strong>Fecha:</strong> {{ fecha }}</p>
-        <p><strong>Hora:</strong> {{ hora }}</p>
-        <p><strong>Mesa:</strong> {{ mesa }}</p>
-        <h2>Detalle de la venta</h2>
-        <br>
-    </form>
+            <p><strong>Hora:</strong> {{ hora }}</p>
+            <p><strong>Mesa:</strong> {{ mesa }}</p>
+            <h2>Detalle de la venta</h2>
+            <br>
+        </form>
         <label>PRODUCTOS</label>
          {% for articulo in pedido %}
          <p>
@@ -88,7 +107,11 @@
     const campoPropina = document.getElementById("propina");
     const campoTotal = document.getElementById("total");
     const botonFacturar = document.getElementById("botonFacturar");
-    const metodoPago = document.getElementById ("metodoPago")
+    const metodoPago = document.getElementById ("metodoPago");
+    const botonCliente = document.getElementById ("botonCliente");
+    const botonConsumidor = document.getElementById ("botonConsumidor");
+    const seccionCliente = document.getElementById ("seccionCliente");
+    const seccionConsumidor = document.getElementById ("seccionConsumidor")
     campoPropina.addEventListener("input", function () {
         const propina = Number(campoPropina.value) || 0;
         const total = subtotal + propina;
@@ -101,6 +124,14 @@
             return;
         }
         alert(metodoPago.value);
+    });
+    botonCliente.addEventListener("click", function (){
+        seccionCliente.style.display = "block";
+        seccionConsumidor.style.display = "none";
+    });
+    botonConsumidor.addEventListener("click", function (){
+        seccionCliente.style.display = "none";
+        seccionConsumidor.style.display = "block";
     });
 </script>
 </body>
