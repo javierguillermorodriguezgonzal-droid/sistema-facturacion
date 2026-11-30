@@ -4,6 +4,7 @@ import mysql.connector
 from backend.src.extensions import db 
 from backend.src import models
 from sqlalchemy import text
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -531,19 +532,24 @@ def factura(zona,mesa):
         articulo["precio"] * articulo ["cantidad"]
         for articulo in pedido
     )
-    identificacion = request.args.get("identificacion")
+ 
+    identificacion = request.args.get("identification")
     cliente = None
     if identificacion:
+        
         cliente = models.Person.query.filter_by(
             Identification=identificacion
         ).first()
-
+    ahora = datetime.now()
     return render_template(
         "factura.html",
+        fecha = ahora.strftime("%d/%m/%Y"),
+        hora = ahora.strftime("%H:%M:%S"),
         zona=zona,
         mesa=mesa,
         pedido=pedido,
-        subtotal=subtotal
+        subtotal=subtotal,
+        cliente=cliente
     )
 
 @app.route("/ventas")

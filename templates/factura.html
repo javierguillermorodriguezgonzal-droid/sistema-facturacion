@@ -9,8 +9,8 @@
     <h1>FACTURA DE VENTA</h1>
 
     <h2>Informacion de cliente</h2>
-    <label>¿Deseas factura con los datos del clientes?</label>
-    <br>
+    <label>seleccione el tipo de cliente:</label>
+    <br><br>
 
     <button type="button" id="botonCliente">
         BUSCAR CLIENTE
@@ -30,22 +30,21 @@
         <label>Nombre del cliente:</label>
         <input type="text" name="name" readonly value="{{ cliente.Name if cliente else ''}}">
         <label>Numero de documento:</label>
-        <input type="text" name="identification" readonly value="{{ cliente.Identification if cliente else ''}}">
+        <input type="text" name="identification_cliente" readonly value="{{ cliente.Identification if cliente else ''}}">
         <label>Numero de celular:</label>
         <input type="text" name="phones_number" readonly value="{{ cliente.phones_number if cliente else ''}}">
         <label>Correo electronico:</label>
         <input type="email" name="Email" readonly value="{{ cliente.Email if cliente else ''}}">
      </div> 
-     <div id="seleecionConsumidor"style="display: none;">
-        <label">Cliente</label>
+     <div id="seccionConsumidor"style="display: none;">
+        <label>Cliente</label>
         <input type="text" readonly value="CONSUMIDOR FINAL">
      </div>
-        <p><strong>Fecha:</strong> {{ fecha }}</p>
+            <p><strong>Fecha:</strong> {{ fecha }}</p>
             <p><strong>Hora:</strong> {{ hora }}</p>
             <p><strong>Mesa:</strong> {{ mesa }}</p>
             <h2>Detalle de la venta</h2>
             <br>
-        </form>
         <label>PRODUCTOS</label>
          {% for articulo in pedido %}
          <p>
