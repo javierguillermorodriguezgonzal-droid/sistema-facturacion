@@ -552,6 +552,13 @@ def factura(zona,mesa):
         cliente=cliente
     )
 
+@app.route("/guardar_factura/<zona>/<mesa>",
+methods=["POST"])
+def guardar_factura(zona,mesa):
+    datos = request.get_json()
+    print("DATOS RECIBIDOS:", datos)
+    return "DATOS RECIBIDOS CORRECTAMENTE"
+
 @app.route("/ventas")
 def ventas():
     return render_template("ventas.html")

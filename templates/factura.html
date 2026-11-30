@@ -31,6 +31,9 @@
         <input type="text" name="name" readonly value="{{ cliente.Name if cliente else ''}}">
         <label>Numero de documento:</label>
         <input type="text" name="identification_cliente" readonly value="{{ cliente.Identification if cliente else ''}}">
+
+        <input type="hidden" id="idPersona" value="{{ cliente.id_Person if cliente else '' }}">
+
         <label>Numero de celular:</label>
         <input type="text" name="phones_number" readonly value="{{ cliente.phones_number if cliente else ''}}">
         <label>Correo electronico:</label>
@@ -107,10 +110,16 @@
     const campoTotal = document.getElementById("total");
     const botonFacturar = document.getElementById("botonFacturar");
     const metodoPago = document.getElementById ("metodoPago");
+
+    const idPersona = document.getElementById("idPersona");
+
     const botonCliente = document.getElementById ("botonCliente");
     const botonConsumidor = document.getElementById ("botonConsumidor");
     const seccionCliente = document.getElementById ("seccionCliente");
     const seccionConsumidor = document.getElementById ("seccionConsumidor")
+
+    let tipoCliente = "{{ 'cliente' if cliente else ''}}";
+
     campoPropina.addEventListener("input", function () {
         const propina = Number(campoPropina.value) || 0;
         const total = subtotal + propina;
@@ -122,13 +131,50 @@
             alert("DEBE INGRESAR UN VALOR DE PROPINA. Asi no deje el cliente registre un valor");
             return;
         }
-        alert(metodoPago.value);
+        if (tipoCliente === "") {
+            alert("DEBE SELECCIONAR EL TIPO DE CLIENTE");
+            return;
+        }
+        let personaFactura;   
+
+        if(tipoCliente === "consumidor"){        
+             personaFactura = 3;
+        } else {
+        personaFactura = idPersona.value;
+        }
+
+
+        const propina = Number(campoPropina.value);
+        const total = Number(campoTotal.value);
+        const pago = metodoPago.value
+        const datosFactura = {
+            subtotal: subtotal,
+            propina:propina,
+            total: total,
+            metodo_pago: pago,
+            tipo_cliente: tipoCliente,
+            id_persona: personaFactura
+        };
+        fetch("/guardar_factura/{{ zona }}/{{ mesa}}", {
+        method: "POST",
+        headers: {
+            "Content-type": "application/json"
+        },
+        body: JSON.stringify(datosFactura)
+    })
+    .then(Response => response.text())
+    .then(data => {
+        alert(data);
+    });
+
     });
     botonCliente.addEventListener("click", function (){
+        tipoCliente = "cliente";
         seccionCliente.style.display = "block";
         seccionConsumidor.style.display = "none";
     });
     botonConsumidor.addEventListener("click", function (){
+        tipoCliente = "consumidor";
         seccionCliente.style.display = "none";
         seccionConsumidor.style.display = "block";
     });
