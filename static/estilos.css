@@ -91,7 +91,7 @@ input:focus{
 @media (max-width: 600px){
 .contenedor {
     max-width: 500px;
-    margin: 50% auto;
+    margin: 0 auto;
     padding: 30px;
     text-align: center;
     background-color: white;

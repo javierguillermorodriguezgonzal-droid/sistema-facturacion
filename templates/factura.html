@@ -162,10 +162,14 @@
         },
         body: JSON.stringify(datosFactura)
     })
-    .then(Response => response.text())
+    .then(response => response.text())
     .then(data => {
-        alert(data);
-    });
+        console.log("RESPUESTA DEL SERVIDOR:" , data)
+        alert (data);
+        if (data.trim() === "FACTURA GUARDADA CORRECTAMENTE") {
+            window.location.href = "/mesas";
+        }
+    })
 
     });
     botonCliente.addEventListener("click", function (){

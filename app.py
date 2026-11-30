@@ -556,8 +556,49 @@ def factura(zona,mesa):
 methods=["POST"])
 def guardar_factura(zona,mesa):
     datos = request.get_json()
-    print("DATOS RECIBIDOS:", datos)
-    return "DATOS RECIBIDOS CORRECTAMENTE"
+
+    clave_pedido = f"pedido_{zona}_{mesa}"
+    pedido = session.get(clave_pedido, [])
+    print("PEDIDO PARA GUARDAR: ", pedido)
+
+    ahora = datetime.now()
+    try:
+        print("MODELS" , models)
+        print("MODELS.INVOICE", models.Invoice)
+
+        factura = models.Invoice(
+            Id_person=int(datos["id_persona"]),
+            Id_payment_method=int(datos["metodo_pago"]),
+            Date=ahora.date(),
+            Hour=ahora.time(),
+            Tip=datos["propina"],
+            Sub_total=datos["subtotal"],
+            total=datos["total"]
+        )
+        db.session.add(factura)
+        db.session.commit()
+        print("FACTURA GUARDADA:" ,factura.id_invoice)
+        for articulo in pedido:
+
+            detalle = models.Invoice_products(
+                id_invoice=factura.id_invoice,
+                Id_product=articulo["id"],
+                Unit_value=articulo["precio"],
+                Amount=articulo["cantidad"]
+            )
+            db.session.add(detalle)
+        db.session.commit()
+        print("PRODUCTO PARA GUARDAR: ", articulo)
+
+        clave_pendiente = f"pedido_pendiente_{zona}_{mesa}"
+        session.pop(clave_pedido, None)
+        session.pop(clave_pendiente,None)
+
+        return "FACTURA GUARDADA CORRECTAMENTE"
+    except Exception as error:
+        db.session.rollback()
+        print("ERROR AL GUARDAR LA FACTURA: ", error)
+        return "NO SE PUDO GUARDAR LA FACTURA"
 
 @app.route("/ventas")
 def ventas():
